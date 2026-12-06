@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ action }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px 18px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        a { margin-left: 10px; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>{{ action }}</h1>
+    <form method="POST">
+        <label>Назва:</label>
+        <input type="text" name="title" value="{{ item['title'] if item else '' }}" required>
+
+        <label>Опис:</label>
+        <textarea name="description" rows="3">{{ item['description'] if item else '' }}</textarea>
+
+        <label>Пріоритет:</label>
+        <select name="priority">
+            {% for p in ['Низький', 'Середній', 'Високий'] %}
+            <option value="{{ p }}" {% if item and item['priority'] == p %}selected{% endif %}>{{ p }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Статус:</label>
+        <select name="status">
+            {% for s in ['Нове', 'В роботі', 'Виконано'] %}
+            <option value="{{ s }}" {% if item and item['status'] == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Зберегти</button>
+        <a href="{{ url_for('index') }}">Назад</a>
+    </form>
+</body>
+</html>
